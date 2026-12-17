@@ -3,8 +3,8 @@
 ```mermaid
 flowchart TD
     A[Naive RAG: Chunk → Embed → Top-K → Stuff] --> B{4 Problems}
-    B --> C[1. Lost Big Picture]
-    B --> D[2. Chunks Lose Context]
+    B --> C[1. General Understanding]
+    B --> D[2. Contextual Loss]
     B --> E[3. Knowledge Fragmented]
     B --> F[4. Bad Ranking]
     C --> G[Agentic RAG: ~10-line loop + tools]
