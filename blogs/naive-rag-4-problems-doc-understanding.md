@@ -20,16 +20,16 @@ flowchart TD
 
 Naive RAG has 4 fundamental problems:
 
-1. **Loss of Overall Understanding** — Chunking destroys the big picture. No single chunk knows what the document is about.
-2. **Contextual Isolation** — Each chunk is meaningless without its surrounding context.
-3. **Knowledge Fragmentation** — A single concept may span multiple pages or cross-reference distant sections. Overlap won't save you.
-4. **Ranking** — Vector similarity finds what's similar, not what's relevant.
+1. **General Understanding** — Chunking destroys the big picture. No single chunk knows what the document is about.
+2. **Contextual Loss** — Each chunk is meaningless without its surrounding context.
+3. **Knowledge Fragmented** — A single concept may span multiple pages or cross-reference distant sections. Overlap won't save you.
+4. **Bad Ranking** — Vector similarity finds what's similar, not what's relevant.
 
 The fix for all four: **Agentic RAG** — sounds fancy, but it's just a ~10-line agent loop with the right tools (read_toc, extending_read, search + preview + fetch). Give the LLM tools to navigate documents like a human would, and these problems disappear.
 
 ---
 
-## 1. Loss of Overall Understanding
+## 1. General Understanding
 
 Chunking destroys the big picture. No single chunk knows what the document is about.
 
@@ -39,13 +39,13 @@ If a chapter is itself too long? Same process recursively. RAG all the way down.
 
 > Reference: The fancy name RLM - "[Recursive Language Model](https://arxiv.org/pdf/2512.24601)" - but, let be honest, the idea is simple: use the super-human coding skill of LLM - that's 
 
-## 2. Contextual Isolation
+## 2. Contextual Loss
 
 Each chunk loses meaning when separated from its surroundings. A chunk saying "The resolution was approved unanimously" is useless without knowing which resolution, which meeting, who voted.
 
 The fix: [Contextual RAG (Anthropic, Sep 2024)](https://www.anthropic.com/engineering/contextual-retrieval) — during ingestion, use an LLM to prepend document-level context to each chunk. One-time cost at indexing, dramatically better retrieval.
 
-## 3. Knowledge Fragmentation
+## 3. Knowledge Fragmented
 
 Two forms of the same problem:
 - **Spanning**: A concept stretches from page 5 to page 10, but similarity search only hits page 7. You need the surrounding pages too.
@@ -54,7 +54,7 @@ Two forms of the same problem:
 The fix: give your agent `extending_read(page_num)` and `read(page_num)` tools. It reads adjacent pages when context is missing, and jumps to references when needed. Exactly like a human reading a document.
 
 
-## 4. Ranking
+## 4. Bad Ranking
 
 Traditional approach: use ranking engines (Cohere, Voyage, etc.) to re-score results. But no ranking model beats an LLM's judgment.
 
