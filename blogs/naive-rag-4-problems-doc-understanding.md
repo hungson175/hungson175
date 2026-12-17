@@ -78,6 +78,8 @@ The hard part is **evaluation**. Without an eval set, you're tuning blind — no
 
 As Andrew Ng says: you must have evaluation, but start with 2-3 examples and grow from there. Even Anthropic in their Contextual RAG paper ended up using a single simple metric: **recall**. That's it.
 
+**Build an eval set where people already work.** One of the cheapest ways I've found is to put the MVP in a group chat, in the app the team already uses. People ask real questions, see the bot's answers, and correct it in the same thread. Save those questions and reviewed answers as eval cases. The set starts taking shape on day one and grows as people use the bot. Everyone can see the same examples and corrections, so there's less back-and-forth to agree on what a good answer looks like.
+
 A note on eval frameworks: the popular "triad" approach (groundedness, context relevance, answer relevance) from Trulens and similar tools — I've tried them. Bullshit. Overcomplicated, unreliable. Pick something simple, measure what matters, and **grow your eval set with the application** — not one-shot.
 
 ---
